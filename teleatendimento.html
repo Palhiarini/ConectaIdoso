@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ConectaIdoso - Teleatendimento</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f7fafc;
+      color: #333;
+    }
+    header {
+      background: #16a34a;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0;
+    }
+    .container {
+      max-width: 800px;
+      margin: 20px auto;
+      padding: 20px;
+    }
+    .card {
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+      text-align: center;
+    }
+    .card h2 {
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+    .card button {
+      background: #16a34a;
+      color: white;
+      border: none;
+      padding: 10px 16px;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .card button:hover {
+      background: #15803d;
+    }
+    .input-group {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 10px;
+    }
+    input {
+      padding: 8px;
+      font-size: 16px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      flex: 1;
+    }
+    ul {
+      margin-top: 15px;
+      padding: 0;
+      list-style: none;
+    }
+    li {
+      background: #f1f5f9;
+      padding: 8px;
+      margin: 5px 0;
+      border-radius: 6px;
+    }
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      padding: 10px;
+      color: #666;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Teleatendimento</h1>
+    <p>Cuidados de saúde sem sair da casa de apoio</p>
+  </header>
+
+  <div class="container">
+    <!-- Consultas Online -->
+    <div class="card">
+      <h2>👩‍⚕️ Consultas Online</h2>
+      <p>Conecte-se com médicos e profissionais de saúde de forma simples.</p>
+      <button onclick="iniciarConsulta()">Iniciar Consulta</button>
+      <div id="consultaMsg" style="margin-top:10px; color:green; font-weight:bold;"></div>
+    </div>
+
+    <!-- Lembrete de Medicamentos -->
+    <div class="card">
+      <h2>💊 Lembrete de Medicamentos</h2>
+      <p>Adicione horários para lembrar dos seus remédios.</p>
+      <div class="input-group">
+        <input type="time" id="horario" />
+        <button onclick="adicionarLembrete()">Salvar</button>
+      </div>
+      <ul id="lista"></ul>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2025 ConectaIdoso | Projeto acadêmico para inclusão digital</p>
+  </footer>
+
+  <script>
+    function iniciarConsulta() {
+      document.getElementById("consultaMsg").innerText = "✅ Consulta iniciada! Aguarde o profissional de saúde...";
+    }
+
+    function adicionarLembrete() {
+      const horario = document.getElementById("horario").value;
+      if (horario) {
+        const lista = document.getElementById("lista");
+        const li = document.createElement("li");
+        li.textContent = `Lembrete de remédio às ${horario}`;
+        lista.appendChild(li);
+        document.getElementById("horario").value = "";
+      } else {
+        alert("Por favor, escolha um horário!");
+      }
+    }
+  </script>
+</body>
+</html>

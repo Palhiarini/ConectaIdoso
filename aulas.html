@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aulas Interativas - ConectaIdoso</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f7fafc;
+      color: #333;
+    }
+    header {
+      background: #4f46e5;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 20px auto;
+      padding: 20px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+      text-align: center;
+    }
+    .card h2 {
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+    .card button {
+      background: #4f46e5;
+      color: white;
+      border: none;
+      padding: 10px 16px;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .card button:hover {
+      background: #4338ca;
+    }
+    .player {
+      margin-top: 40px;
+      text-align: center;
+    }
+    .player iframe {
+      width: 100%;
+      max-width: 720px;
+      height: 400px;
+      border: none;
+      border-radius: 12px;
+    }
+    .quiz {
+      margin-top: 20px;
+      padding: 20px;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    }
+    .quiz h3 {
+      margin-bottom: 10px;
+    }
+    .quiz label {
+      display: block;
+      margin: 8px 0;
+      cursor: pointer;
+    }
+    .quiz button {
+      margin-top: 10px;
+      background: #16a34a;
+      color: white;
+      border: none;
+      padding: 8px 14px;
+      font-size: 16px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .quiz button:hover {
+      background: #15803d;
+    }
+    .resultado {
+      margin-top: 12px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>ConectaIdoso - Aulas Interativas</h1>
+    <p>Aprenda de forma simples e prática</p>
+  </header>
+
+  <div class="container">
+    <h2>Escolha sua aula:</h2>
+    <div class="grid">
+      <div class="card">
+        <h2>Como usar o WhatsApp</h2>
+        <button onclick="playVideo('whatsapp')">Assistir</button>
+      </div>
+      <div class="card">
+        <h2>Como assistir vídeos no YouTube</h2>
+        <button onclick="playVideo('youtube')">Assistir</button>
+      </div>
+      <div class="card">
+        <h2>Como fazer uma chamada de vídeo</h2>
+        <button onclick="playVideo('chamada')">Assistir</button>
+      </div>
+    </div>
+
+    <div class="player" id="player">
+      <p><em>Selecione uma aula acima para assistir</em></p>
+    </div>
+  </div>
+
+  <script>
+    const aulas = {
+      whatsapp: {
+        video: "https://www.youtube.com/embed/BLR5sxXhN9Q",
+        quiz: {
+          pergunta: "Qual botão usamos para enviar uma mensagem no WhatsApp?",
+          opcoes: [
+            "O botão de câmera",
+            "O botão de microfone",
+            "O botão de avião de papel"
+          ],
+          correta: 2
+        }
+      },
+      youtube: {
+        video: "https://www.youtube.com/embed/aqz-KE-bpKQ",
+        quiz: {
+          pergunta: "Onde você clica para começar a assistir um vídeo no YouTube?",
+          opcoes: [
+            "No botão vermelho de inscrição",
+            "No botão de play ▶️",
+            "No título do canal"
+          ],
+          correta: 1
+        }
+      },
+      chamada: {
+        video: "https://www.youtube.com/embed/VYOjWnS4cMY",
+        quiz: {
+          pergunta: "O que você deve fazer para iniciar uma chamada de vídeo?",
+          opcoes: [
+            "Apertar o ícone da câmera",
+            "Apertar o botão de enviar mensagem",
+            "Esperar alguém ligar"
+          ],
+          correta: 0
+        }
+      }
+    };
+
+    function playVideo(aulaKey) {
+      const aula = aulas[aulaKey];
+      const quiz = aula.quiz;
+
+      document.getElementById("player").innerHTML = `
+        <iframe src="${aula.video}" allowfullscreen></iframe>
+        <div class="quiz">
+          <h3>${quiz.pergunta}</h3>
+          ${quiz.opcoes.map((op, i) => `
+            <label>
+              <input type="radio" name="quiz" value="${i}"> ${op}
+            </label>
+          `).join("")}
+          <button onclick="verificarResposta('${aulaKey}')">Responder</button>
+          <div id="resultado"></div>
+        </div>
+      `;
+    }
+
+    function verificarResposta(aulaKey) {
+      const aula = aulas[aulaKey];
+      const correta = aula.quiz.correta;
+      const radios = document.getElementsByName("quiz");
+      let resposta = -1;
+      radios.forEach((r, i) => { if (r.checked) resposta = i; });
+
+      const resultadoDiv = document.getElementById("resultado");
+      if (resposta === correta) {
+        resultadoDiv.innerHTML = `<p class="resultado" style="color:green;">✅ Muito bem! Você acertou.</p>`;
+      } else {
+        resultadoDiv.innerHTML = `<p class="resultado" style="color:red;">❌ Ops! Tente novamente.</p>`;
+      }
+    }
+  </script>
+</body>
+</html>
